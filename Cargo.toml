@@ -1,0 +1,33 @@
+[package]
+name = "visor-companion"
+version = "0.2.1"
+edition = "2021"
+description = "Visor thin native transport relay for server-owned device workflows"
+
+[[bin]]
+name = "visor-companion"
+path = "src/main.rs"
+
+[dependencies]
+reqwest = { version = "=0.13.5", default-features = false, features = ["blocking", "rustls-no-provider"] }
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+webpki-root-certs = "=1.0.11"
+httpdate = "=1.0.3"
+
+tokio = { version = "=1.54.1", features = ["rt-multi-thread", "time", "macros"] }
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader", "Win32_System_Threading", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_System_SystemServices", "Win32_UI_WindowsAndMessaging", "Win32_UI_Controls", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_HiDpi", "Win32_Security"] }
+
+[features]
+# Diagnostics: one stderr line per relay command (operation and outcome, never
+# payloads) when VISOR_COMPANION_TRACE is set.
+trace = []
+
+[build-dependencies]
+cc = "=1.10.0"
+
+[profile.release]
+opt-level = "z"     # minimize portable binary size
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

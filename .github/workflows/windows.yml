@@ -1,0 +1,45 @@
+name: Windows build and tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - shell: pwsh
+        run: rustup toolchain install 1.92.0 --profile minimal --target x86_64-pc-windows-msvc
+      - shell: pwsh
+        run: ./tools/install-build-tools.ps1
+      - shell: pwsh
+        run: ./tools/install-sdk.ps1
+      - shell: pwsh
+        run: python tools/verify_dependencies.py
+      - shell: pwsh
+        run: ./build.ps1 -Tests
+      - shell: pwsh
+        run: ./test-native.ps1
+      - shell: pwsh
+        run: ./build.ps1
+      - shell: pwsh
+        run: ./tools/test-reproducible.ps1
+      - shell: pwsh
+        run: ./tools/package-release.ps1 -CiRunUrl '${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visor-companion-windows
+          path: |
+            target/release/visor-companion.exe
+            target/release/SHA256SUMS.txt
+            build-toolchain.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-release-package
+          path: target/package/windows-v*/*
+          if-no-files-found: error

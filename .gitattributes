@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Preserve the pinned upstream USB source bytes.
+vendor/libusb-win32/** -text

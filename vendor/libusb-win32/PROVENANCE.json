@@ -1,0 +1,59 @@
+{
+  "repository": "https://github.com/mcuee/libusb-win32",
+  "commit": "104b2a29913f216a480b1170ccd24fa31e0237c8",
+  "version": "1.2.6.0",
+  "files": [
+    {
+      "path": "src/usb.c",
+      "sha256": "8ba3cc5cc675b10330eead24e436b42985d0213349590553a2d2d635cddb50f6"
+    },
+    {
+      "path": "src/descriptors.c",
+      "sha256": "4c1c4a96e86fa2db0873ce5bc5057f7ca621672c30b3ff117c00af0acdd2cbe8"
+    },
+    {
+      "path": "src/error.c",
+      "sha256": "b0b65bf6d67649f3bb09b8456e66f8137d7e7d655ebf186d53dd5ce3b87d561f"
+    },
+    {
+      "path": "src/error.h",
+      "sha256": "70e3d612868c4bf959ffb55635a0861dd3fc3f3750c2e03fd2d645f49b042dd7"
+    },
+    {
+      "path": "src/windows.c",
+      "sha256": "7280e00e8ec27bfdaa6999a5f2675786fd5420ec697a8780ced799b9b4f18673"
+    },
+    {
+      "path": "src/usbi.h",
+      "sha256": "ced691d51a5e8b30ed22d7ccb88490fca12f094df3246cf6e6675d08a43a4bfd"
+    },
+    {
+      "path": "src/registry.h",
+      "sha256": "8d0f0390054eec57efd1cd48aa25d8e4e06a2553c62a20d592006b3b6d2c0a79"
+    },
+    {
+      "path": "src/lusb0_usb.h",
+      "sha256": "c211540211d37a24cd38549fa71ded886818debb9047f4c10d4a5c5755292d76"
+    },
+    {
+      "path": "src/libusb-win32_version.h",
+      "sha256": "c98a594c171a69c9b415ce1f84f7533a299ea9bab4c159cae6ed6a2fbed177a1"
+    },
+    {
+      "path": "src/driver/driver_api.h",
+      "sha256": "0cb2a3579623ced65aa1c9fd86b498ca24e73efe22e390c24f3a12f7b5fbcb43"
+    },
+    {
+      "path": "COPYING_LGPL.txt",
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+    },
+    {
+      "path": "COPYING_GPL.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "path": "AUTHORS.txt",
+      "sha256": "8c2878c05ac469191651911165ed23ea02ff89a12259db4353c394ac35c843cf"
+    }
+  ]
+}
