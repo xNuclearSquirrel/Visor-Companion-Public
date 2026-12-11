@@ -27,6 +27,8 @@ jobs:
       - shell: pwsh
         run: ./build.ps1
       - shell: pwsh
+        run: python tests/runtime_slow_download_probe.py --runtime target/release/visor-companion.exe --evidence target/slow-download-probe
+      - shell: pwsh
         run: ./tools/test-reproducible.ps1
       - shell: pwsh
         run: ./tools/package-release.ps1 -CiRunUrl '${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}'

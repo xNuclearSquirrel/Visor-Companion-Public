@@ -1,6 +1,6 @@
 [package]
 name = "visor-companion"
-version = "0.2.1"
+version = "0.2.2"
 edition = "2021"
 description = "Visor thin native transport relay for server-owned device workflows"
 

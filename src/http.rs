@@ -117,9 +117,9 @@ async fn request_async(method: &str, base: &str, path: &str, body: Option<&str>,
     }
     // Do not include URLs, tokens or submitted bodies in diagnostics.
     if path == "/v1/relay/alive" { request = request.timeout(Duration::from_secs(5)); }
-    // A 4 MiB staging chunk is 8 MiB of JSON hex. Keep slower connections
-    // viable; the independent heartbeat and original command deadline remain.
-    if path == "/v1/relay/poll" { request = request.timeout(Duration::from_secs(120)); }
+    // Allow slow package responses beyond two minutes while staying below the
+    // server's 310-second command deadline. Heartbeat and cancellation stay independent.
+    if path == "/v1/relay/poll" { request = request.timeout(Duration::from_secs(240)); }
     let started = Instant::now();
     connection_log::record(Step::Start,path,Duration::ZERO,0,Duration::ZERO);
     let mut response = request.send().await.map_err(|error| {
