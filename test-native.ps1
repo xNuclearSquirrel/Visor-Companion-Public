@@ -10,4 +10,8 @@ try {
     if ($LASTEXITCODE) {throw 'Native test compile failed'}
     & ./target/native-tests/memory-stage-test.exe
     if ($LASTEXITCODE) {throw 'Native test failed'}
+    cl /nologo /EHsc /std:c++17 /O2 /MT /Iengine /Fe:target/native-tests/stock-bootstrap-builds-test.exe /Fo:target/native-tests/stock-bootstrap-builds-test.obj tests/stock_bootstrap_builds_test.cpp
+    if ($LASTEXITCODE) {throw 'Native test compile failed'}
+    & ./target/native-tests/stock-bootstrap-builds-test.exe
+    if ($LASTEXITCODE) {throw 'Native test failed'}
 } finally {Pop-Location}

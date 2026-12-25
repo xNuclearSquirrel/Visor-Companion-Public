@@ -45,7 +45,8 @@ export CXXFLAGS="${CXXFLAGS:-} -ffile-prefix-map=$REPO=/visor -ffile-prefix-map=
 if [ "${1:-}" = --tests ]; then
   (cd runtime && cargo test --release --locked --features trace)
   mkdir -p build/tests
-  for test in "$REPO/native/usb_diagnostics_test.cpp" "$REPO/tests/memory_stage_test.cpp"; do
+  for test in "$REPO/native/usb_diagnostics_test.cpp" "$REPO/tests/memory_stage_test.cpp" \
+      "$REPO/tests/stock_bootstrap_builds_test.cpp"; do
     name=$(basename "$test" .cpp)
     clang++ -std=c++20 -I "$REPO/native" -I "$REPO/engine" -I "$REPO/vendor" "$test" -o "build/tests/$name"
     "build/tests/$name" >/dev/null && echo "$name: ok"

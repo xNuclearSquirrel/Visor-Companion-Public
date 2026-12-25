@@ -22,7 +22,8 @@ bool hex(const std::string& value, std::size_t size) {
 }
 bool supported_build(const std::string& hardware, const std::string& firmware) {
     return (hardware == "e3t_zv902" &&
-        (firmware == "29020" || firmware == "35808" || firmware == "38460")) ||
+        (firmware == "29020" || firmware == "35808" || firmware == "38460" ||
+         firmware == "41562")) ||
         (hardware == "e3t_zv300" && firmware == "35808");
 }
 void need(bool condition, const char* error) {
